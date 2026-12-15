@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Savelii Komlev — AI/ML Researcher in Computational Biology</title>
-  <meta name="description" content="Selected projects by Savelii Komlev in computational antibody design and oncology drug demand forecasting.">
+  <meta name="description" content="Savelii Komlev builds AI tools for antibody design and oncology research, and tests how reliably language models evaluate scientific answers.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,7 +39,12 @@
     <div class="intro">
       <div>
         <h1>AI/ML Researcher in <em>Computational Biology</em></h1>
-        <p>I build machine learning tools to design antibodies and forecast drug demand in oncology.</p>
+        <p>I build AI tools for antibody design at Argentys Bio and study how reliably language models can judge scientific answers.</p>
+        <nav class="sections" aria-label="On this page">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+        </nav>
       </div>
       <svg class="ribbon" viewBox="0 0 410 260" aria-hidden="true">
         <defs>
@@ -91,7 +96,7 @@
 
     <section aria-labelledby="projects">
       <h2 id="projects">Selected projects</h2>
-      <article>
+      <article id="intrabody-design" aria-labelledby="intrabody-title">
         <svg class="art" viewBox="0 0 240 164" aria-hidden="true">
           <defs>
             <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
@@ -131,16 +136,79 @@
           </g>
         </svg>
         <div>
-          <h3>AI-driven Intrabody Design</h3>
-          <p>Intrabodies are antibody fragments designed to work inside cells, where they can lose their shape. I built a pipeline that uses machine learning to generate designs and rank them by predicted stability, helping researchers choose which ones to test in the lab.</p>
+          <p class="context">ECCB 2026 · Geneva</p>
+          <h3 id="intrabody-title"><a href="#intrabody-design">AI-driven Intrabody Design</a></h3>
+          <p>Intrabodies are antibody fragments that can bind hard-to-reach proteins inside cells, but many lose their shape there. I built a pipeline that generated over 5,000 designs and used predicted 3D structures to shortlist candidates for lab testing.</p>
+          <p>I also fine-tuned ESM-2 protein language models with LoRA to predict stability. Classifiers trained on frozen ESM-2 embeddings performed comparably.</p>
           <div class="resources">
             <a href="https://zenodo.org/records/22142855">Zenodo white paper</a>
-            <a href="https://www.eccb.org/2026/embeds/posters-proteins-c.html">ECCB 2026 poster listing (C-P.29)</a>
+            <a href="https://eccb.performedia.com/poster/c-p-29-ai-driven-intrabody-design-representation-learning-and-multi-objective-optimization-of-nanobody-frameworks/">ECCB poster page (C-P.29)</a>
           </div>
         </div>
       </article>
 
-      <article>
+      <article id="trial-agent" aria-labelledby="agent-title">
+        <svg class="art" viewBox="0 0 240 164" aria-hidden="true">
+          <defs>
+            <linearGradient id="sand" x2="1" y2="1">
+              <stop stop-color="#fff1d9"/>
+              <stop offset="1" stop-color="#f6d2b6"/>
+            </linearGradient>
+          </defs>
+          <rect x="-80" width="400" height="164" fill="url(#sand)"/>
+          <g transform="rotate(-13 110 86)">
+            <rect x="68" y="33" width="79" height="104" rx="7" fill="#c5714e"/>
+            <rect x="74" y="30" width="79" height="104" rx="7" fill="#efa475"/>
+          </g>
+          <rect x="82" y="25" width="78" height="105" rx="6" fill="#fffcf6"/>
+          <g fill="none" stroke="#dc946b" stroke-width="4" stroke-linecap="round">
+            <path d="M95 44h27" stroke="#853d36" stroke-width="6"/>
+            <path d="M95 59h51M95 70h40M95 81h42M95 92h34M95 112h17"/>
+            <path d="M160 112l21 21" stroke="#783936" stroke-width="12"/>
+            <circle cx="142" cy="93" r="26" fill="#ffefd7" stroke="#a14a36" stroke-width="7"/>
+            <path d="m131 93 8 8 14-17" stroke="#a14a36" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <div>
+          <p class="context">Aging Hack · 2025</p>
+          <h3 id="agent-title"><a href="#trial-agent">An AI agent for oncology trial forecasts</a></h3>
+          <p>Will a cancer trial meet its stated goal? I built a retrieval-augmented agent that combines an LLM’s assessment of clinical and regulatory evidence with a baseline for similar trials. In the Streamlit prototype, reviewers can inspect the sources and see which risks changed the estimate.</p>
+          <div class="resources">
+            <a href="https://github.com/sava-komlev/Clinical-Trial-Success-Predictor">Agent source code</a>
+            <a href="https://github.com/sava-komlev/Clinical-Trial-Success-Predictor/blob/main/eval_agent.py">Evaluation script</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="llm-judges" aria-labelledby="judges-title">
+        <svg class="art" viewBox="0 0 240 164" aria-hidden="true">
+          <defs>
+            <linearGradient id="lilac" x2="1" y2="1">
+              <stop stop-color="#f0ebff"/>
+              <stop offset="1" stop-color="#d4d0f4"/>
+            </linearGradient>
+          </defs>
+          <rect x="-80" width="400" height="164" fill="url(#lilac)"/>
+          <path fill="#978bd6" d="M53 46q0-14 14-14h74q14 0 14 14v34q0 14-14 14H92l-22 17V94h-3q-14 0-14-14Z"/>
+          <path fill="#50428c" d="M87 83q0-14 14-14h74q14 0 14 14v31q0 14-14 14h-5v16l-22-16h-47q-14 0-14-14Z"/>
+          <g stroke="white" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M72 52h57M72 65h33M72 78h5" opacity=".85"/>
+            <path d="m105 98 7 7 14-15m26 1 15 15m-15 0 15-15"/>
+            <path d="M139 87v23" stroke-width="1.5" opacity=".4"/>
+          </g>
+        </svg>
+        <div>
+          <p class="context">BlueDot Impact · Technical AI Safety · 2026</p>
+          <h3 id="judges-title"><a href="#llm-judges">Can LLM judges spot a wrong answer?</a></h3>
+          <p>I ran 2,400 evaluations of 100 biology answers and their variants. One LLM judge sometimes flagged a factual error in its explanation and still passed the answer. I tested revised grading instructions on held-out examples to see if the judge could catch errors while accepting valid paraphrases.</p>
+          <div class="resources">
+            <a href="https://github.com/sava-komlev/strong_reject/blob/wmdp-bio-evaluator-audit/reports/bluedot_strongreject_wmdp_bio_final_writeup.md">Read the audit</a>
+            <a href="https://github.com/sava-komlev/strong_reject/tree/wmdp-bio-evaluator-audit">Evaluation code</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="almaty" aria-labelledby="almaty-title">
         <svg class="art" viewBox="0 0 240 164" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -165,8 +233,9 @@
           <path fill="#193d58" d="M0 164v-31h9v12h17v-9h13v11h16v-7h20v7h19v-9h10v6h16v-10h9v10h21v-6h12v8h20v-9h11v5h16v-12h15v11h16v23Z"/>
         </svg>
         <div>
-          <h3>Almaty Oncology Forecasting</h3>
-          <p>Our team built a hackathon prototype that learns from past drug consumption to forecast how much of each medication an oncology clinic might need. We finished second at the 2025 Public Health Hackathon in Almaty.</p>
+          <p class="context">Public Health Hackathon · Almaty · 2025</p>
+          <h3 id="almaty-title"><a href="#almaty">Forecasting demand for cancer drugs</a></h3>
+          <p>How much of each cancer drug will a clinic need next month? Our team mapped which drugs doctors often prescribe together, then used those connections to forecast demand. Our prototype earned <strong>second place at the 2025 Public Health Hackathon</strong> in Almaty.</p>
           <div class="resources">
             <a href="https://github.com/sava-komlev/onco_clinic_optimization_biohack25">Source code</a>
             <a href="https://bioinf.institute/hack2025">Organizer results</a>
@@ -174,6 +243,24 @@
         </div>
       </article>
     </section>
+    <div class="background">
+      <section aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <h3>AI/ML Researcher in Antibody Design</h3>
+        <p class="detail">Argentys Bio · Nov 2024 – present</p>
+        <p>I benchmark protein models against experimental structures and turn research tools into reusable steps for a cloud-based AI agent.</p>
+        <p>Previously, I worked on genome analysis at Biotech Campus and single-cell data processing at Insilico Medicine.</p>
+      </section>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <h3>MSc in Computational Biology</h3>
+        <p class="detail">Université Paris-Saclay · 2023–2025</p>
+        <p>Recipient of the 2024 IDEX International Master’s Scholarship.</p>
+        <h3>BSc in Business Informatics</h3>
+        <p class="detail">Higher School of Economics · 2019–2023</p>
+        <p>IT systems development with a minor in bioinformatics.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
